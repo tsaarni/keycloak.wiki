@@ -3,15 +3,23 @@
 > **_NOTE:_** This is just a personal study on Keycloak code base, not an implementation plan of any kind.
 
 
+## Types of secrets
 
+- Secrets as part of configuration data for LDAP, OIDC, SAML federation, social logins
+- OIDC client secrets
+- Realm keys
+- Shared secrets for two-factor authentication 
+- SMTP server credentials needed for email notifications
 
-## Components
+## Where encryption could happen
+
+### Components
 
 Many functions in Keycloak are represented as components. 
 To see what, see implementations of interface `ComponentFactory`.
 One such function is LDAP federation, which is represented by component with provider id `ldap` and provider type `org.keycloak.storage.UserStorageProvider`. 
 
-> **_NOTE:_** Full list of components?
+> **_TODO:_** Full list of components?
 
 The implementation of the REST endpoint to create or update components are implemented in [`ComponentResource`](https://github.com/keycloak/keycloak/blob/master/services/src/main/java/org/keycloak/services/resources/admin/ComponentResource.java)
 When POSTing a new component or PUTting an update, it is added or updated on persistent storage via `RealmAdapter`.
@@ -37,12 +45,4 @@ Here is example of the two above case for LDAP provider
 Curiously this seemed to be the only `ProviderConfigurationProperty' marked as secret, in the whole code base.
 2. LDAP [throws exceptions](https://github.com/keycloak/keycloak/blob/00feef4dbe9c465cc9c4ddd0fd999959038f3219/federation/ldap/src/main/java/org/keycloak/storage/ldap/LDAPStorageProviderFactory.java#L255-L299) if mandatory LDAP parameters are missing
 
-###
-
-## Types of secrets
-
-- Secrets as part of configuration data for LDAP, OIDC, SAML federation, social logins
-- OIDC client secrets
-- Realm keys
-- Shared secrets for two-factor authentication 
-- SMTP server credentials needed for email notifications
+ **_TODO:_** What about code path for importing objects from the database?
