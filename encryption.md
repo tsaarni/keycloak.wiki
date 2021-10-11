@@ -65,5 +65,5 @@ Create component
 
 ```console
 TOKEN=$(http --form POST http://localhost:8081/auth/realms/master/protocol/openid-connect/token username=admin password=admin grant_type=password client_id=admin-cli | jq -r .access_token)
-http -v --timeout 99999 POST http://localhost:8081/auth/admin/realms/master/components Authorization:"bearer $TOKEN" < requests/create-ldap-provider.json
+http https://gist.githubusercontent.com/tsaarni/c01b83aa43380a068b08359eb96d4943/raw/create-ldap-provider.json | http -v --timeout 99999 POST http://localhost:8081/auth/admin/realms/master/components Authorization:"bearer $TOKEN" 
 ```
