@@ -15,7 +15,7 @@
 
 Following chapters explore code paths where encryption and decryption could happen for various data that contain secrets.
 
-### Components
+### Model: Components
 
 Many functions in Keycloak are represented as components. 
 To see what, see implementations of interface `ComponentFactory`.
@@ -47,11 +47,9 @@ Here is example of the two above case for LDAP provider
 Curiously this seemed to be the only `ProviderConfigurationProperty' marked as secret, in the whole code base.
 2. LDAP [throws exceptions](https://github.com/keycloak/keycloak/blob/00feef4dbe9c465cc9c4ddd0fd999959038f3219/federation/ldap/src/main/java/org/keycloak/storage/ldap/LDAPStorageProviderFactory.java#L255-L299) if mandatory LDAP parameters are missing
 
-
-
-When the object is persisted within `RealmAdapter.importComponentModel()` it could ask the component factory to transform the sensitive fields of the model object into encrypted format.
+When the object is persisted within `RealmAdapter.importComponentModel()` it could ask the component factory, which knows about the specific model, to transform the sensitive fields of the model object into encrypted format.
 
 > **_TODO:_** What about code path for importing objects from the database?
 
-### Item foo
-### Item bar
+### Model: foo
+### Model: bar
